@@ -96,7 +96,7 @@ def run_part1_baseline():
     }
     
     T = 150
-    n_seeds = 10  # Justify your chosen number of stochastic seeds in the report
+    n_seeds = 11  
     
     print(f"Sweeping a {n_grid}x{n_grid} grid over (X0, I0) on complete network with {n_seeds} seeds per cell...")
     
