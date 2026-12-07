@@ -179,7 +179,7 @@ def make_drawer(G):
         ax.add_collection(LineCollection(edges, colors="#bdbdbd", linewidths=0.3, alpha=0.5, zorder=1))
         ax.scatter(xy[:, 0], xy[:, 1], s=sizes, c=np.where(S_t == 1, EV_GREEN, ICE_GREY),
                    edgecolors="white", linewidths=0.4, zorder=2)
-        ax.set_title(title, fontsize=10)
+        ax.set_title(title, fontsize=13)
         ax.set_axis_off()
         ax.set_aspect("equal")
 
@@ -187,17 +187,25 @@ def make_drawer(G):
 
 
 def filmstrip(outs, draw, times=(0, 1, 3, 40), path="presentation_filmstrip.png"):
-    fig, axes = plt.subplots(3, len(times), figsize=(11, 8.6))
+    when = {0: "Start", 1: "After 1 step"}
+    fig, axes = plt.subplots(3, len(times), figsize=(13.33, 9.4))
     for row, ((name, _), (_, out)) in enumerate(zip(SCENARIOS, outs)):
         for col, t in enumerate(times):
-            draw(axes[row, col], out["S"][t],
-                 f"step {t}\nEVs {out['X'][t]:.0%} · charging network {out['I'][t]:.0%}")
-        axes[row, 0].text(-0.16, 0.45, name.replace(" boost", "\nboost"), transform=axes[row, 0].transAxes,
-                          rotation=90, va="center", ha="center", fontsize=12, fontweight="bold")
-    fig.legend([Line2D([], [], marker="o", ls="", color=EV_GREEN, ms=9),
-                Line2D([], [], marker="o", ls="", color=ICE_GREY, ms=9)],
-               ["drives an EV", "drives a petrol car"], loc="lower center", ncol=2, frameon=False, fontsize=11)
-    fig.subplots_adjust(left=0.09, right=0.99, top=0.93, bottom=0.07, wspace=0.05, hspace=0.35)
+            ax = axes[row, col]
+            draw(ax, out["S"][t], "")
+            if row == 0:
+                ax.set_title(when.get(t, f"After {t} steps"), fontsize=17, fontweight="bold", pad=14)
+            ax.text(0.5, -0.04, f"EVs {out['X'][t]:.0%}  ·  chargers {out['I'][t]:.0%}",
+                    transform=ax.transAxes, ha="center", va="top", fontsize=13)
+        axes[row, 0].text(-0.13, 0.5, name.replace(" boost", "\nboost").replace("Temporary ", "Temporary\n"),
+                          transform=axes[row, 0].transAxes, rotation=90, va="center", ha="center",
+                          fontsize=16, fontweight="bold")
+    fig.legend([Line2D([], [], marker="o", ls="", color=EV_GREEN, ms=13),
+                Line2D([], [], marker="o", ls="", color=ICE_GREY, ms=13)],
+               ["drives an EV", "drives a petrol car"], loc="lower center", ncol=2, frameon=False, fontsize=15)
+    fig.text(0.5, 0.995, "One example town of 200 drivers  (bigger dot = more contacts)",
+             ha="center", va="top", fontsize=12, color="#666666")
+    fig.subplots_adjust(left=0.08, right=0.99, top=0.91, bottom=0.08, wspace=0.04, hspace=0.22)
     fig.savefig(path, dpi=200)
     plt.close(fig)
     print("saved", path)
@@ -209,7 +217,7 @@ def animation(outs, draw, n_steps=25, path="presentation_animation.gif"):
     def frame(t):
         for ax, (name, _), (_, out) in zip(axes, SCENARIOS, outs):
             ax.clear()
-            draw(ax, out["S"][t], f"{name}\nstep {t}: EVs {out['X'][t]:.0%} · charging {out['I'][t]:.0%}")
+            draw(ax, out["S"][t], f"{name}\nstep {t}:  EVs {out['X'][t]:.0%} · chargers {out['I'][t]:.0%}")
         return []
 
     FuncAnimation(fig, frame, frames=n_steps + 1).save(path, writer=PillowWriter(fps=2))
