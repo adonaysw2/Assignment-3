@@ -1,5 +1,4 @@
 # Model, data analysis, and plotting
-mesa>=2.2,<3.0
 matplotlib>=3.7
 networkx>=3.0
 numpy>=1.24
