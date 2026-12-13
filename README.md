@@ -27,21 +27,7 @@ jupyter notebook assignment3_ev_stag_hunt.ipynb
 
 Run the notebook top to bottom (**Kernel → Restart & Run All**). Cells depend on earlier cells, so do not run them out of order. Figures are saved to the working directory.
 
-Presentation visuals (optional): `python presentation_mesa.py` (requires `mesa<3`).
 
-### requirements.txt
-
-```
-numpy
-pandas
-matplotlib
-networkx
-scipy
-jupyter
-
-```
-
-Tested with Python 3.13, numpy 2.5, pandas 3.0, matplotlib 3.11, networkx 3.7, scipy 1.18.
 
 ## Model
 
@@ -58,7 +44,7 @@ Tested with Python 3.13, numpy 2.5, pandas 3.0, matplotlib 3.11, networkx 3.7, s
 | a₀, b | 1.0, 1.0 |
 | β_I (infrastructure sensitivity) | 2.5 |
 | g_I (infrastructure adjustment rate) | 0.1 |
-| ER network | G(N, p = 0.03), redrawn until no isolated nodes |
+| ER network | G(N, p = 0.03)
 | BA network | m = 3 |
 
 ## Experiments and outputs
