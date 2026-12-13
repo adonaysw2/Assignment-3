@@ -1,6 +1,6 @@
 # Assignment 3 — EV adoption as a Stag Hunt on networks
 
-Model-Based Decision Making (UvA, 2026) · Group: *[names / student numbers]*
+Model-Based Decision Making (UvA, 2026) · Group: Aamna Fatani (16876687), Lea Rath (16742303), Adonays Wellens (141576590)
 
 Agent-based model of electric-vehicle (EV) adoption as a coordination game (Stag Hunt) on a social network, with charging infrastructure that follows adoption. The notebook studies:
 
@@ -14,10 +14,7 @@ Agent-based model of electric-vehicle (EV) adoption as a coordination game (Stag
 | --- | --- |
 | `assignment3_ev_stag_hunt.ipynb` | Main notebook: model, all experiments (Parts 1–3) and report figures |
 | `requirements.txt` | Python packages needed to run everything |
-| `presentation_mesa.py` *(optional)* | Mesa version of the Part 3 model; network filmstrip + GIF used in the presentation |
-| `presentation_timeseries.py`, `presentation_doseresponse.py` *(optional)* | Slide versions of the Part 3 results |
 
-*(Remove the optional rows for files your group does not include.)*
 
 ## How to run
 
@@ -41,7 +38,7 @@ matplotlib
 networkx
 scipy
 jupyter
-mesa<3        # only for presentation_mesa.py
+
 ```
 
 Tested with Python 3.13, numpy 2.5, pandas 3.0, matplotlib 3.11, networkx 3.7, scipy 1.18.
@@ -73,8 +70,6 @@ Tested with Python 3.13, numpy 2.5, pandas 3.0, matplotlib 3.11, networkx 3.7, s
 | 3 | BA at (X₀, I₀) = (0.25, 0.25), 100 runs per setting; subsidy Δa₀ ∈ [0.1, 1.5] for t = 0–2; shock ΔI ∈ [0.05, 0.6] at t_shock | `figure3_policies.png` |
 
 Full adoption is defined as X_T ≥ 0.95; the policy target is full adoption in at least 90 % of runs.
-
-*Check the Part 3 row against the final values of `SUB_WINDOW` and `T_SHOCK` in the notebook before submitting.*
 
 ## Reproducibility
 
